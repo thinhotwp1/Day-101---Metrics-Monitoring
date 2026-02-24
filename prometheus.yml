@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s # Cứ 15 giây đi thu thập số liệu 1 lần
+
+scrape_configs:
+  - job_name: 'spring-boot-app'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      # Nếu Spring Boot chạy trực tiếp trên máy host (không dùng docker),
+      # dùng host.docker.internal để Prometheus trong container gọi ra ngoài.
+      # Thay 192.168.111.133 = ip máy host
+      - targets: ['192.168.111.133:8080']
